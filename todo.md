@@ -16,3 +16,10 @@
     - recupere tous les patient (appele l'api getAll(): http client)
     - foreach passion, genereQRcode et sauvegarde
     - chemin sauvegarde: /usr/local/cdn/patient/[id]/qrcode/[id]-qrcode.jpeg
+
+# Sprint 3
+- Decouplé le qr generator
+- Message broker qui tourne sur une port
+- Producer qoui produit les message
+- Queue
+- Consummer (standalone): lit les message et execute quelque chose
