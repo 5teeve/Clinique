@@ -15,8 +15,8 @@
 - [x] Projet initialisé (Spring Initializr)
 - [x] Ajouter ZXing au `pom.xml`
 - [x] Recréer un générateur QR simple dans `generator/` (sans appel API ni `main()`)
-- [ ] Créer `QrRequest` (copie), `RabbitConfig` (même queue), `QrListener`
-- [ ] `cdn.base.dir=/usr/local/cdn` dans `application.properties`
+- [x] Créer `QrRequest` (copie), `RabbitConfig` (même queue), `QrListener`
+- [x] `cdn.base.dir=/usr/local/cdn` dans `application.properties`
 - [ ] Générer vers `/usr/local/cdn/patient/[id]/qrcode/[id]-qrcode.jpeg`
 - [ ] Droits d'écriture sur `/usr/local/cdn`
 - [ ] `run.sh`
