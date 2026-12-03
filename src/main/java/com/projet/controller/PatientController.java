@@ -1,6 +1,7 @@
 package com.projet.controller;
 
 import com.projet.config.SpringContext;
+import com.projet.messaging.QrProducer;
 import com.projet.model.Patient;
 import com.projet.repository.PatientRepository;
 import com.projet.service.PatientService;
@@ -19,7 +20,8 @@ public class PatientController {
 
     public PatientController() {
         PatientRepository repository = SpringContext.getBean(PatientRepository.class);
-        this.patientService = new PatientService(repository);
+        QrProducer qrProducer = SpringContext.getBean(QrProducer.class);
+        this.patientService = new PatientService(repository, qrProducer);
     }
 
     @UrlMapping(url = "/")
@@ -44,7 +46,7 @@ public class PatientController {
     }
 
     @UrlMapping(url = "/patients", method = "POST")
-    public ModelAndView enregistrer(Patient patient) throws Exception {
+    public ModelAndView enregistrer(Patient patient) {
         try {
             patientService.creer(patient);
             return vueListe("Patient ajoute avec succes.", false);

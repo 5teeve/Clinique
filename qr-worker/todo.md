@@ -17,9 +17,9 @@
 - [x] Recréer un générateur QR simple dans `generator/` (sans appel API ni `main()`)
 - [x] Créer `QrRequest` (copie), `RabbitConfig` (même queue), `QrListener`
 - [x] `cdn.base.dir=/usr/local/cdn` dans `application.properties`
-- [ ] Générer vers `/usr/local/cdn/patient/[id]/qrcode/[id]-qrcode.jpeg`
-- [ ] Droits d'écriture sur `/usr/local/cdn`
-- [ ] `run.sh`
+- [x] Générer vers `/usr/local/cdn/patient/[id]/qrcode/[id]-qrcode.jpeg`
+- [x] Droits d'écriture sur `/usr/local/cdn`
+- [x] `run.sh` (encore besoin ??)
 
 **Fiabilité (optionnel)**
 - [ ] Retry + DLQ `qr.generate.dlq`

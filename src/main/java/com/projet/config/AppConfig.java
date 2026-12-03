@@ -13,7 +13,7 @@ import javax.sql.DataSource;
 
 @Configuration
 @PropertySource("classpath:application.properties")
-@ComponentScan(basePackages = "com.projet.repository")
+@ComponentScan(basePackages = {"com.projet.repository", "com.projet.messaging"})
 public class AppConfig {
 
     @Autowired
