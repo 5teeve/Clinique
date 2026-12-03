@@ -11,7 +11,7 @@ public class QrProducer {
         this.rabbitTemplate = rabbitTemplate;
     }
 
-    public void demanderQr(Long patientId, String contenu) {
+    public void demanderQr(int patientId, String contenu) {
         rabbitTemplate.convertAndSend(RabbitConfig.QUEUE,
                 new QrRequest(patientId, contenu));
     }

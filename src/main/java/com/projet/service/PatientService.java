@@ -1,5 +1,7 @@
 package com.projet.service;
 
+import com.projet.messaging.QrProducer;
+import com.projet.messaging.RabbitConfig;
 import com.projet.model.Patient;
 import com.projet.repository.PatientRepository;
 
@@ -9,6 +11,7 @@ import java.util.Optional;
 public class PatientService {
 
     private final PatientRepository repository;
+    private QrProducer qrProducer;
 
     public PatientService(PatientRepository repository) {
         this.repository = repository;
@@ -29,10 +32,16 @@ public class PatientService {
         return repository.findById(id);
     }
 
-    public Patient creer(Patient patient) {
+    public Patient creer(Patient patient) throws Exception {
         valider(patient);
         int id = repository.insert(patient);
         patient.setId(id);
+        String phpLink = RabbitConfig.PHP_STRING;
+        try {
+            qrProducer.demanderQr(id, phpLink + id);
+        } catch (Exception e) {
+            throw new Exception("Erreur: RabbitMQ: " + e.getMessage());
+        }
         return patient;
     }
 

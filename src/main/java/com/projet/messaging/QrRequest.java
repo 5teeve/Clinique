@@ -1,20 +1,20 @@
 package com.projet.messaging;
 
 public class QrRequest {
-    private Long patientId;
+    private int patientId;
     private String contenu;
 
     public QrRequest() {}
-    public QrRequest(Long patientId, String contenu) {
+    public QrRequest(int patientId, String contenu) {
         this.patientId = patientId;
         this.contenu = contenu;
     }
 
-    public Long getPatientId(){
+    public int getPatientId(){
         return  this.patientId;
     }
 
-    public void setPatientId(Long patientId) {
+    public void setPatientId(int patientId) {
         this.patientId = patientId;
     }
 

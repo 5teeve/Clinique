@@ -8,8 +8,8 @@
 - [x] Ajouter `spring-boot-starter-amqp` au `pom.xml`
 - [x] Config RabbitMQ dans `application.properties`
 - [x] Créer `QrRequest`, `RabbitConfig`, `QrProducer`
-- [ ] Appeler `qrProducer.demanderQr(...)` après sauvegarde du patient
-- [ ] `try/catch` si RabbitMQ down
+- [x] Appeler `qrProducer.demanderQr(...)` après sauvegarde du patient
+- [x] `try/catch` si RabbitMQ down
 
 **qr-worker (consumer)**
 - [x] Projet initialisé (Spring Initializr)
