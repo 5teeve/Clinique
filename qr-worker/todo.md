@@ -14,7 +14,7 @@
 **qr-worker (consumer)**
 - [x] Projet initialisé (Spring Initializr)
 - [x] Ajouter ZXing au `pom.xml`
-- [ ] Copier les classes de `qr-code-generator` dans `generator/` (sans `main()`)
+- [x] Recréer un générateur QR simple dans `generator/` (sans appel API ni `main()`)
 - [ ] Créer `QrRequest` (copie), `RabbitConfig` (même queue), `QrListener`
 - [ ] `cdn.base.dir=/usr/local/cdn` dans `application.properties`
 - [ ] Générer vers `/usr/local/cdn/patient/[id]/qrcode/[id]-qrcode.jpeg`

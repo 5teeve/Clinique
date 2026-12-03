@@ -44,7 +44,7 @@ public class PatientController {
     }
 
     @UrlMapping(url = "/patients", method = "POST")
-    public ModelAndView enregistrer(Patient patient) {
+    public ModelAndView enregistrer(Patient patient) throws Exception {
         try {
             patientService.creer(patient);
             return vueListe("Patient ajoute avec succes.", false);
