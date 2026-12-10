@@ -1,7 +1,10 @@
 package com.projet.service;
 
+import com.projet.messaging.QrProducer;
+import com.projet.messaging.RabbitConfig;
 import com.projet.model.Patient;
 import com.projet.repository.PatientRepository;
+import org.springframework.amqp.AmqpException;
 
 import java.util.List;
 import java.util.Optional;
@@ -9,9 +12,11 @@ import java.util.Optional;
 public class PatientService {
 
     private final PatientRepository repository;
+    private final QrProducer qrProducer;
 
-    public PatientService(PatientRepository repository) {
+    public PatientService(PatientRepository repository, QrProducer qrProducer) {
         this.repository = repository;
+        this.qrProducer = qrProducer;
     }
 
     public List<Patient> tous() {
@@ -33,6 +38,12 @@ public class PatientService {
         valider(patient);
         int id = repository.insert(patient);
         patient.setId(id);
+        String phpLink = RabbitConfig.PHP_STRING;
+        try {
+            qrProducer.demanderQr(id, phpLink + id);
+        } catch (AmqpException e) {
+            throw new IllegalStateException("Erreur RabbitMQ: " + e.getMessage(), e);
+        }
         return patient;
     }
 

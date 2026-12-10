@@ -20,11 +20,6 @@
     </properties>
 
     <dependencies>
-
-        <!--
-            Framework maison (routage, annotations, front controller, JSP).
-            Le JAR est installe dans le depot Maven local par build.sh.
-        -->
         <dependency>
             <groupId>mg.itu.framework</groupId>
             <artifactId>framework</artifactId>
@@ -41,6 +36,11 @@
             <groupId>org.springframework</groupId>
             <artifactId>spring-jdbc</artifactId>
             <version>${spring.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.amqp</groupId>
+            <artifactId>spring-rabbit</artifactId>
+            <version>3.2.8</version>
         </dependency>
 
         <!-- Driver MySQL -->
