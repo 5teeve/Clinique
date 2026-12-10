@@ -1,8 +1,23 @@
 package com.projet.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "medicament")
 public class Medicament {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+
+    @Column(name = "nom")
     private String nom;
+
+    @Column(name = "posologie")
     private String posologie;
 
     public Medicament() {

@@ -1,12 +1,30 @@
 package com.projet.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 
+@Entity
+@Table(name = "consultation")
 public class Consultation {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+
+    @Column(name = "idPatient")
     private int idPatient;
+
+    @Column(name = "idDocteur")
     private int idDocteur;
+
+    @Column(name = "idEtablissement")
     private int idEtablissement;
+
+    @Column(name = "date")
     private LocalDateTime date;
 
     public Consultation() {

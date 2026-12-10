@@ -13,6 +13,12 @@
 /home/steeve/Documents/BOSS/S5/FRAMEWORK/Clinique/src/main/java/com/projet/model/Ordonnance.java
 /home/steeve/Documents/BOSS/S5/FRAMEWORK/Clinique/src/main/java/com/projet/model/OrdonnanceFille.java
 /home/steeve/Documents/BOSS/S5/FRAMEWORK/Clinique/src/main/java/com/projet/model/Patient.java
+/home/steeve/Documents/BOSS/S5/FRAMEWORK/Clinique/src/main/java/com/projet/repository/ConsultationRepository.java
+/home/steeve/Documents/BOSS/S5/FRAMEWORK/Clinique/src/main/java/com/projet/repository/DocteurRepository.java
+/home/steeve/Documents/BOSS/S5/FRAMEWORK/Clinique/src/main/java/com/projet/repository/EtablissementRepository.java
+/home/steeve/Documents/BOSS/S5/FRAMEWORK/Clinique/src/main/java/com/projet/repository/MedicamentRepository.java
+/home/steeve/Documents/BOSS/S5/FRAMEWORK/Clinique/src/main/java/com/projet/repository/OrdonnanceFilleRepository.java
+/home/steeve/Documents/BOSS/S5/FRAMEWORK/Clinique/src/main/java/com/projet/repository/OrdonnanceRepository.java
 /home/steeve/Documents/BOSS/S5/FRAMEWORK/Clinique/src/main/java/com/projet/repository/PatientRepository.java
 /home/steeve/Documents/BOSS/S5/FRAMEWORK/Clinique/src/main/java/com/projet/service/PatientService.java
 /home/steeve/Documents/BOSS/S5/FRAMEWORK/Clinique/src/main/java/com/projet/servlet/FrontServlet.java

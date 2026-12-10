@@ -24,7 +24,7 @@ public class PatientService {
     }
 
     public int total() {
-        return repository.count();
+        return Math.toIntExact(repository.count());
     }
 
     public Optional<Patient> parId(int id) {
@@ -36,15 +36,15 @@ public class PatientService {
 
     public Patient creer(Patient patient) {
         valider(patient);
-        int id = repository.insert(patient);
-        patient.setId(id);
+        Patient patientEnregistre = repository.save(patient);
+        int id = patientEnregistre.getId();
         String phpLink = RabbitConfig.PHP_STRING;
         try {
             qrProducer.demanderQr(id, phpLink + id);
         } catch (AmqpException e) {
             throw new IllegalStateException("Erreur RabbitMQ: " + e.getMessage(), e);
         }
-        return patient;
+        return patientEnregistre;
     }
 
     public Patient modifier(Patient patient) {
@@ -53,21 +53,22 @@ public class PatientService {
         }
         valider(patient);
 
-        int lignes = repository.update(patient);
-        if (lignes == 0) {
-            throw new IllegalArgumentException("Aucun patient ne correspond a l'identifiant " + patient.getId() + ".");
-        }
-        return patient;
+        Patient patientExistant = repository.findById(patient.getId())
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "Aucun patient ne correspond a l'identifiant " + patient.getId() + "."));
+        patientExistant.setNom(patient.getNom());
+        patientExistant.setTelephone(patient.getTelephone());
+        return repository.save(patientExistant);
     }
 
     public void supprimer(int id) {
         if (id <= 0) {
             throw new IllegalArgumentException("Identifiant du patient invalide.");
         }
-        int lignes = repository.deleteById(id);
-        if (lignes == 0) {
+        if (!repository.existsById(id)) {
             throw new IllegalArgumentException("Aucun patient ne correspond a l'identifiant " + id + ".");
         }
+        repository.deleteById(id);
     }
 
     private void valider(Patient patient) {
