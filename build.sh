@@ -36,7 +36,6 @@ export PATH="${JAVA_HOME}/bin:${PATH}"
 TOMCAT_HOME="${TOMCAT_HOME:-/home/steeve/Documents/apache-tomcat-11.0.22}"
 
 echo ">> JDK utilise : ${JAVA_HOME}"
-echo ">> Installation du framework maison dans le depot Maven local..."
 mvn -q org.apache.maven.plugins:maven-install-plugin:3.1.3:install-file \
     -Dfile=lib/framework.jar \
     -DgroupId=mg.itu.framework \
