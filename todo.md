@@ -23,3 +23,10 @@
 - Producer qoui produit les message
 - Queue
 - Consummer (standalone): lit les message et execute quelque chose
+
+# Sprint 4
+- Ajour du consultation: docteur, patient, etablissement
+- Une consultation donne une ordonnance: pas de reception medicale
+- Ajout d'une nouvelle entite medicament: nom, posologie
+- Parametre: temperateur, poids, age, bpm, tension (2 chiffres)
+- Etablissement sans ecran, insertion directe dans la base
