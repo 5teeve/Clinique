@@ -1,4 +1,3 @@
-DocteurRepository.class
 com/projet/model/Patient.class
 com/projet/listener/AppLifecycleListener.class
 com/projet/servlet/FrontServlet.class

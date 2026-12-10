@@ -5,10 +5,12 @@ import com.projet.messaging.RabbitConfig;
 import com.projet.model.Patient;
 import com.projet.repository.PatientRepository;
 import org.springframework.amqp.AmqpException;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 
+@Service
 public class PatientService {
 
     private final PatientRepository repository;

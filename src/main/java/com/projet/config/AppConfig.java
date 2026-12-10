@@ -20,7 +20,7 @@ import java.util.Map;
 
 @Configuration
 @PropertySource("classpath:application.properties")
-@ComponentScan(basePackages = {"com.projet.repository", "com.projet.messaging"})
+@ComponentScan(basePackages = {"com.projet.repository", "com.projet.messaging", "com.projet.service"})
 @EnableJpaRepositories(basePackages = "com.projet.repository")
 @EnableTransactionManagement
 public class AppConfig {
