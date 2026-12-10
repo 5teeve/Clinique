@@ -103,7 +103,7 @@
     form.champ { margin: 0; }
     form .ligne { margin-bottom: 1rem; }
     label { display: block; font-weight: 600; margin-bottom: .25rem; }
-    input[type="text"], input[type="tel"] {
+    input[type="text"], input[type="tel"], input[type="datetime-local"], input[type="number"], select {
         width: 100%;
         max-width: 420px;
         padding: .55rem .7rem;
@@ -111,7 +111,7 @@
         border-radius: 8px;
         font: inherit;
     }
-    input:focus { outline: 2px solid var(--vert-clair); border-color: var(--vert); }
+    input:focus, select:focus { outline: 2px solid var(--vert-clair); border-color: var(--vert); }
 
     .vide { color: var(--gris); font-style: italic; }
     .meta { color: var(--gris); font-size: .9rem; }
@@ -123,6 +123,12 @@
             <a href="<%= ctx %>/app/">Accueil</a>
             <a href="<%= ctx %>/app/patients">Patients</a>
             <a href="<%= ctx %>/app/patients/new">Nouveau patient</a>
+            <a href="<%= ctx %>/app/docteurs">Docteurs</a>
+            <a href="<%= ctx %>/app/etablissements">Etablissements</a>
+            <a href="<%= ctx %>/app/medicaments">Medicaments</a>
+            <a href="<%= ctx %>/app/consultations">Consultations</a>
+            <a href="<%= ctx %>/app/ordonnances">Ordonnances</a>
+            <a href="<%= ctx %>/app/ordonnance-lignes">Lignes d'ordonnance</a>
             <a href="<%= ctx %>/app/api/patients">API JSON</a>
         </nav>
     </div>

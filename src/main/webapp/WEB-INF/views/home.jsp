@@ -14,7 +14,7 @@
         String erreur = (String) request.getAttribute("erreur");
     %>
     <h1>Gestion de la clinique</h1>
-    <p class="meta">Application web construite avec le framework maison et Spring JDBC.</p>
+    <p class="meta">Application web construite avec le framework maison et Spring Data JPA.</p>
 
     <% if (erreur != null) { %>
         <div class="alerte alerte-erreur"><%= com.projet.util.Html.escape(erreur) %></div>
