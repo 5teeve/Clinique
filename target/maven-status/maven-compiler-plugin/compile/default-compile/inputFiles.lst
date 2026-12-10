@@ -6,6 +6,12 @@
 /home/steeve/Documents/BOSS/S5/FRAMEWORK/Clinique/src/main/java/com/projet/messaging/QrProducer.java
 /home/steeve/Documents/BOSS/S5/FRAMEWORK/Clinique/src/main/java/com/projet/messaging/QrRequest.java
 /home/steeve/Documents/BOSS/S5/FRAMEWORK/Clinique/src/main/java/com/projet/messaging/RabbitConfig.java
+/home/steeve/Documents/BOSS/S5/FRAMEWORK/Clinique/src/main/java/com/projet/model/Consultation.java
+/home/steeve/Documents/BOSS/S5/FRAMEWORK/Clinique/src/main/java/com/projet/model/Docteur.java
+/home/steeve/Documents/BOSS/S5/FRAMEWORK/Clinique/src/main/java/com/projet/model/Etablissement.java
+/home/steeve/Documents/BOSS/S5/FRAMEWORK/Clinique/src/main/java/com/projet/model/Medicament.java
+/home/steeve/Documents/BOSS/S5/FRAMEWORK/Clinique/src/main/java/com/projet/model/Ordonnance.java
+/home/steeve/Documents/BOSS/S5/FRAMEWORK/Clinique/src/main/java/com/projet/model/OrdonnanceFille.java
 /home/steeve/Documents/BOSS/S5/FRAMEWORK/Clinique/src/main/java/com/projet/model/Patient.java
 /home/steeve/Documents/BOSS/S5/FRAMEWORK/Clinique/src/main/java/com/projet/repository/PatientRepository.java
 /home/steeve/Documents/BOSS/S5/FRAMEWORK/Clinique/src/main/java/com/projet/service/PatientService.java
