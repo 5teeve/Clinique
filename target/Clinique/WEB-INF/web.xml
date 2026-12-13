@@ -20,10 +20,6 @@
         <param-value>.jsp</param-value>
     </context-param>
 
-    <!--
-        Spring est initialise avant le framework afin que le controleur puisse
-        obtenir son repository des son instanciation.
-    -->
     <listener>
         <listener-class>com.projet.listener.AppLifecycleListener</listener-class>
     </listener>
@@ -37,7 +33,6 @@
         <load-on-startup>1</load-on-startup>
     </servlet>
 
-    <!-- Prefixe /app : les forwards vers les JSP ne repassent pas par le servlet. -->
     <servlet-mapping>
         <servlet-name>FrontServlet</servlet-name>
         <url-pattern>/app/*</url-pattern>
