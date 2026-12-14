@@ -21,38 +21,51 @@
         line-height: 1.5;
     }
 
-    header {
-        background: var(--vert);
-        color: #fff;
-        padding: 1rem 1.5rem;
+    body { padding-left: 240px; transition: padding-left .22s ease; }
+    body.sidebar-reduite { padding-left: 72px; }
+
+    .sidebar {
+        position: fixed; inset: 0 auto 0 0; z-index: 20;
+        display: flex; flex-direction: column; width: 240px;
+        padding: 16px 12px; background: #fff; border-right: 1px solid #e2e8f0;
+        transition: width .22s ease, transform .22s ease;
     }
-
-    header .marque {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        max-width: 960px;
-        margin: 0 auto;
-        flex-wrap: wrap;
+    .sidebar-entete { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 8px 16px; }
+    .sidebar-logo { display: grid; place-items: center; flex: 0 0 32px; height: 32px; border-radius: 8px; background: #0f766e; color: #fff; font-weight: 700; }
+    .sidebar-nom { overflow: hidden; color: #0f172a; font-size: 16px; font-weight: 600; white-space: nowrap; }
+    .sidebar-nav { flex: 1; overflow-y: auto; }
+    .sidebar-groupe { position: relative; margin: 8px 0; }
+    .sidebar-groupe summary, .sidebar-lien {
+        display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 8px 10px;
+        border-radius: 6px; color: #334155; font-size: 14px; font-weight: 500;
+        text-decoration: none; cursor: pointer; list-style: none;
     }
+    .sidebar-groupe summary::-webkit-details-marker { display: none; }
+    .sidebar-groupe summary:hover, .sidebar-lien:hover { background: #f1f5f9; color: #0f172a; }
+    .sidebar-groupe summary:focus-visible, .sidebar-lien:focus-visible, .sidebar-toggle:focus-visible, .mobile-menu:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
+    .sidebar-lien.actif { background: #ccfbf1; color: #115e59; font-weight: 600; }
+    .sidebar-groupe summary svg, .sidebar-lien svg { flex: 0 0 18px; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .sidebar-label { overflow: hidden; white-space: nowrap; }
+    .sidebar-chevron { margin-left: auto; transition: transform .18s ease; }
+    details[open] > summary .sidebar-chevron { transform: rotate(90deg); }
+    .sidebar-sousmenu { display: grid; gap: 2px; padding: 3px 0 4px 28px; }
+    .sidebar-sousmenu a { display: block; padding: 7px 10px; border-radius: 6px; color: #475569; font-size: 13px; text-decoration: none; }
+    .sidebar-sousmenu a:hover { background: #f1f5f9; color: #0f172a; }
+    .sidebar-sousmenu a.actif { background: #f0fdfa; color: #115e59; font-weight: 600; }
+    .sidebar-toggle, .mobile-menu { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 1px solid #e2e8f0; border-radius: 6px; background: #fff; color: #334155; cursor: pointer; }
+    .sidebar-toggle { margin-left: auto; }
+    .sidebar-toggle svg, .mobile-menu svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .sidebar-reduite .sidebar { width: 72px; padding-inline: 10px; }
+    .sidebar-reduite .sidebar-nom, .sidebar-reduite .sidebar-label, .sidebar-reduite .sidebar-chevron { display: none; }
+    .sidebar-reduite .sidebar-sousmenu { display: none; position: absolute; z-index: 2; top: 0; left: calc(100% + 8px); min-width: 190px; padding: 6px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; box-shadow: 0 8px 20px rgb(15 23 42 / .10); }
+    .sidebar-reduite .sidebar-groupe[open] .sidebar-sousmenu { display: grid; }
+    .sidebar-reduite .sidebar-entete { padding-inline: 8px; }
+    .sidebar-reduite .sidebar-toggle { margin: 0 auto; }
+    .sidebar-reduite .sidebar-groupe summary, .sidebar-reduite .sidebar-lien { justify-content: center; padding-inline: 8px; }
+    .sidebar-reduite .sidebar-groupe[open] { background: #f8fafc; border-radius: 6px; }
+    .mobile-menu, .sidebar-voile { display: none; }
 
-    header strong { font-size: 1.25rem; }
-
-    nav a {
-        color: #ecfeff;
-        text-decoration: none;
-        margin-left: 1rem;
-        font-weight: 500;
-    }
-
-    nav a:hover { text-decoration: underline; }
-
-    main {
-        max-width: 960px;
-        margin: 0 auto;
-        padding: 1.5rem;
-    }
+    main { max-width: 1200px; margin: 0 auto; padding: 24px; }
 
     h1, h2 { color: var(--vert-fonce); }
 
@@ -116,20 +129,89 @@
     .vide { color: var(--gris); font-style: italic; }
     .meta { color: var(--gris); font-size: .9rem; }
 </style>
-<header>
-    <div class="marque">
-        <strong>Clinique</strong>
-        <nav>
-            <a href="<%= ctx %>/app/">Accueil</a>
-            <a href="<%= ctx %>/app/patients">Patients</a>
-            <a href="<%= ctx %>/app/patients/new">Nouveau patient</a>
-            <a href="<%= ctx %>/app/docteurs">Docteurs</a>
-            <a href="<%= ctx %>/app/etablissements">Etablissements</a>
-            <a href="<%= ctx %>/app/medicaments">Medicaments</a>
-            <a href="<%= ctx %>/app/consultations">Consultations</a>
-            <a href="<%= ctx %>/app/ordonnances">Ordonnances</a>
-            <a href="<%= ctx %>/app/ordonnance-lignes">Lignes d'ordonnance</a>
-            <a href="<%= ctx %>/app/api/patients">API JSON</a>
-        </nav>
+<button class="mobile-menu" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navigation-principale">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+</button>
+<div class="sidebar-voile" data-sidebar-close></div>
+<aside class="sidebar" id="navigation-principale" aria-label="Navigation principale">
+    <div class="sidebar-entete">
+        <span class="sidebar-logo" aria-hidden="true">C</span><span class="sidebar-nom">Clinique</span>
+        <button class="sidebar-toggle" type="button" aria-label="Réduire la navigation" aria-expanded="true" title="Réduire la navigation">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+        </button>
     </div>
-</header>
+    <nav class="sidebar-nav">
+        <a class="sidebar-lien <%= request.getRequestURI().endsWith("/app/") ? "actif" : "" %>" href="<%= ctx %>/app/" title="Accueil">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span class="sidebar-label">Accueil</span>
+        </a>
+        <details class="sidebar-groupe" <%= request.getRequestURI().matches(".*/app/(patients|docteurs|consultations).*" ) ? "open" : "" %>>
+            <summary title="Activité médicale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4l2-7 4 14 2-7h4"/></svg><span class="sidebar-label">Personnelle</span><svg class="sidebar-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary>
+            <div class="sidebar-sousmenu">
+                <a class="<%= request.getRequestURI().contains("/patients") ? "actif" : "" %>" href="<%= ctx %>/app/patients">Patients</a>
+                <a class="<%= request.getRequestURI().contains("/docteurs") ? "actif" : "" %>" href="<%= ctx %>/app/docteurs">Docteurs</a>
+            </div>
+        </details>
+        <details class="sidebar-groupe" <%= request.getRequestURI().matches(".*/app/ordonnance.*") ? "open" : "" %>>
+            <summary title="Prescriptions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7zM15 3v5h5M10 13h6M10 17h6"/></svg><span class="sidebar-label">Consultations</span><svg class="sidebar-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary>
+            <div class="sidebar-sousmenu">
+                <a class="<%= request.getRequestURI().contains("/consultations") ? "actif" : "" %>" href="<%= ctx %>/app/consultations">Consultations</a>
+                <a class="<%= request.getRequestURI().endsWith("/ordonnances") || request.getRequestURI().endsWith("/ordonnance-form") ? "actif" : "" %>" href="<%= ctx %>/app/ordonnances">Ordonnances</a>
+                <a class="<%= request.getRequestURI().contains("/ordonnance-lignes") ? "actif" : "" %>" href="<%= ctx %>/app/ordonnance-lignes">Lignes d' ordonnance</a>
+            </div>
+        </details>
+        <details class="sidebar-groupe" <%= request.getRequestURI().matches(".*/app/(etablissements|medicaments).*" ) ? "open" : "" %>>
+            <summary title="Référentiels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5l8-3v19M12 8h8v13M8 7v1m0 4v1m0 4v1m8-4v1m0 4v1M2 21h20"/></svg><span class="sidebar-label">Materiels</span><svg class="sidebar-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary>
+            <div class="sidebar-sousmenu">
+                <a class="<%= request.getRequestURI().contains("/etablissements") ? "actif" : "" %>" href="<%= ctx %>/app/etablissements">Etablissements</a>
+                <a class="<%= request.getRequestURI().contains("/medicaments") ? "actif" : "" %>" href="<%= ctx %>/app/medicaments">Medicaments</a>
+            </div>
+        </details>
+        <a class="sidebar-lien <%= request.getRequestURI().contains("/api/patients") ? "actif" : "" %>" href="<%= ctx %>/app/api/patients" title="API JSON">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 14"/></svg><span class="sidebar-label">API JSON</span>
+        </a>
+    </nav>
+</aside>
+<script>
+(() => {
+    const body = document.body;
+    const sidebar = document.querySelector('.sidebar');
+    const toggles = document.querySelectorAll('.sidebar-toggle');
+    const mobileButton = document.querySelector('.mobile-menu');
+    const veil = document.querySelector('.sidebar-voile');
+    const setCollapsed = (collapsed) => {
+        body.classList.toggle('sidebar-reduite', collapsed);
+        toggles.forEach((button) => {
+            button.setAttribute('aria-expanded', String(!collapsed));
+            button.setAttribute('aria-label', collapsed ? 'Développer la navigation' : 'Réduire la navigation');
+            button.title = collapsed ? 'Développer la navigation' : 'Réduire la navigation';
+        });
+        try { localStorage.setItem('clinique-sidebar-reduite', String(collapsed)); } catch (_) {}
+    };
+    try { setCollapsed(localStorage.getItem('clinique-sidebar-reduite') === 'true'); } catch (_) {}
+    toggles.forEach((button) => button.addEventListener('click', () => setCollapsed(!body.classList.contains('sidebar-reduite'))));
+    const setMobileOpen = (open) => {
+        sidebar.classList.toggle('ouverte-mobile', open);
+        veil.classList.toggle('visible', open);
+        mobileButton.setAttribute('aria-expanded', String(open));
+    };
+    mobileButton.addEventListener('click', () => setMobileOpen(!sidebar.classList.contains('ouverte-mobile')));
+    veil.addEventListener('click', () => setMobileOpen(false));
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setMobileOpen(false); });
+})();
+</script>
+<style>
+    @media (max-width: 760px) {
+        body, body.sidebar-reduite { padding-left: 0; }
+        main { padding: 72px 16px 20px; }
+        .sidebar { width: min(280px, 86vw); transform: translateX(-100%); }
+        .sidebar.ouverte-mobile { transform: translateX(0); }
+        .sidebar-reduite .sidebar { width: min(280px, 86vw); }
+        .sidebar-reduite .sidebar-nom, .sidebar-reduite .sidebar-label, .sidebar-reduite .sidebar-chevron { display: initial; }
+        .sidebar-reduite .sidebar-sousmenu { position: static; min-width: 0; padding: 3px 0 4px 28px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+        .sidebar-reduite .sidebar-groupe:not([open]) .sidebar-sousmenu { display: none; }
+        .sidebar-reduite .sidebar-groupe summary, .sidebar-reduite .sidebar-lien { justify-content: flex-start; }
+        .sidebar-reduite .sidebar-toggle { margin-left: auto; }
+        .mobile-menu { display: inline-flex; position: fixed; z-index: 15; top: 16px; left: 16px; }
+        .sidebar-voile.visible { display: block; position: fixed; z-index: 19; inset: 0; background: rgb(15 23 42 / .35); }
+    }
+</style>

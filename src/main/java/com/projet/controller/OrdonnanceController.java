@@ -4,6 +4,7 @@ import com.projet.config.SpringContext;
 import com.projet.model.Ordonnance;
 import com.projet.service.ConsultationService;
 import com.projet.service.OrdonnanceService;
+import com.projet.service.PatientService;
 import mg.itu.framework.annotation.Controller;
 import mg.itu.framework.annotation.UrlMapping;
 import mg.itu.framework.vue.ModelAndView;
@@ -13,10 +14,12 @@ public class OrdonnanceController {
 
     private final OrdonnanceService ordonnanceService;
     private final ConsultationService consultationService;
+    private final PatientService patientService;
 
     public OrdonnanceController() {
         this.ordonnanceService = SpringContext.getBean(OrdonnanceService.class);
         this.consultationService = SpringContext.getBean(ConsultationService.class);
+        this.patientService = SpringContext.getBean(PatientService.class);
     }
 
     @UrlMapping(url = "/ordonnances")
@@ -71,6 +74,8 @@ public class OrdonnanceController {
         ModelAndView mav = new ModelAndView("ordonnances");
         try {
             mav.addAttribute("ordonnances", ordonnanceService.tous());
+            mav.addAttribute("consultations", consultationService.tous());
+            mav.addAttribute("patients", patientService.tous());
         } catch (RuntimeException e) {
             mav.addAttribute("erreur", "Impossible de lire les ordonnances : " + e.getMessage());
         }
@@ -84,6 +89,7 @@ public class OrdonnanceController {
         ModelAndView mav = new ModelAndView("ordonnance-form");
         mav.addAttribute("ordonnance", ordonnance == null ? new Ordonnance() : ordonnance);
         mav.addAttribute("consultations", consultationService.tous());
+        mav.addAttribute("patients", patientService.tous());
         if (erreur != null) {
             mav.addAttribute("erreur", erreur);
         }

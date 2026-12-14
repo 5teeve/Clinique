@@ -1,6 +1,11 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ page import="java.util.List" %>
+<%@ page import="java.util.Map" %>
+<%@ page import="java.util.HashMap" %>
 <%@ page import="com.projet.model.Consultation" %>
+<%@ page import="com.projet.model.Patient" %>
+<%@ page import="com.projet.model.Docteur" %>
+<%@ page import="com.projet.model.Etablissement" %>
 <%@ page import="com.projet.util.Html" %>
 <!DOCTYPE html>
 <html lang="fr">
@@ -15,6 +20,15 @@
     <%
         @SuppressWarnings("unchecked")
         List<Consultation> consultations = (List<Consultation>) request.getAttribute("consultations");
+        @SuppressWarnings("unchecked") List<Patient> patients = (List<Patient>) request.getAttribute("patients");
+        @SuppressWarnings("unchecked") List<Docteur> docteurs = (List<Docteur>) request.getAttribute("docteurs");
+        @SuppressWarnings("unchecked") List<Etablissement> etablissements = (List<Etablissement>) request.getAttribute("etablissements");
+        Map<Integer, String> nomsPatients = new HashMap<>();
+        Map<Integer, String> nomsDocteurs = new HashMap<>();
+        Map<Integer, String> nomsEtablissements = new HashMap<>();
+        if (patients != null) for (Patient patient : patients) nomsPatients.put(patient.getId(), patient.getNom());
+        if (docteurs != null) for (Docteur docteur : docteurs) nomsDocteurs.put(docteur.getId(), docteur.getNom());
+        if (etablissements != null) for (Etablissement etablissement : etablissements) nomsEtablissements.put(etablissement.getId(), etablissement.getNom());
         String message = (String) request.getAttribute("message");
         String erreur = (String) request.getAttribute("erreur");
     %>
@@ -34,9 +48,9 @@
                 <% for (Consultation consultation : consultations) { %>
                     <tr>
                         <td><%= consultation.getId() %></td>
-                        <td><%= consultation.getIdPatient() %></td>
-                        <td><%= consultation.getIdDocteur() %></td>
-                        <td><%= consultation.getIdEtablissement() %></td>
+                        <td><%= Html.escape(nomsPatients.getOrDefault(consultation.getIdPatient(), "Patient #" + consultation.getIdPatient())) %></td>
+                        <td><%= Html.escape(nomsDocteurs.getOrDefault(consultation.getIdDocteur(), "Docteur #" + consultation.getIdDocteur())) %></td>
+                        <td><%= Html.escape(nomsEtablissements.getOrDefault(consultation.getIdEtablissement(), "Établissement #" + consultation.getIdEtablissement())) %></td>
                         <td><%= Html.escape(consultation.getDate() == null ? "" : consultation.getDate().toString()) %></td>
                         <td><div class="actions">
                             <a class="btn btn-secondaire" href="<%= request.getContextPath() %>/app/consultations/edit?id=<%= consultation.getId() %>">Modifier</a>

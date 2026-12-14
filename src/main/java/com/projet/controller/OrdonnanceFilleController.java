@@ -3,8 +3,10 @@ package com.projet.controller;
 import com.projet.config.SpringContext;
 import com.projet.model.OrdonnanceFille;
 import com.projet.service.MedicamentService;
+import com.projet.service.ConsultationService;
 import com.projet.service.OrdonnanceFilleService;
 import com.projet.service.OrdonnanceService;
+import com.projet.service.PatientService;
 import mg.itu.framework.annotation.Controller;
 import mg.itu.framework.annotation.UrlMapping;
 import mg.itu.framework.vue.ModelAndView;
@@ -15,11 +17,15 @@ public class OrdonnanceFilleController {
     private final OrdonnanceFilleService ordonnanceFilleService;
     private final OrdonnanceService ordonnanceService;
     private final MedicamentService medicamentService;
+    private final ConsultationService consultationService;
+    private final PatientService patientService;
 
     public OrdonnanceFilleController() {
         this.ordonnanceFilleService = SpringContext.getBean(OrdonnanceFilleService.class);
         this.ordonnanceService = SpringContext.getBean(OrdonnanceService.class);
         this.medicamentService = SpringContext.getBean(MedicamentService.class);
+        this.consultationService = SpringContext.getBean(ConsultationService.class);
+        this.patientService = SpringContext.getBean(PatientService.class);
     }
 
     @UrlMapping(url = "/ordonnance-lignes")
@@ -77,6 +83,10 @@ public class OrdonnanceFilleController {
         ModelAndView mav = new ModelAndView("ordonnance-lignes");
         try {
             mav.addAttribute("lignes", ordonnanceFilleService.tous());
+            mav.addAttribute("ordonnances", ordonnanceService.tous());
+            mav.addAttribute("consultations", consultationService.tous());
+            mav.addAttribute("patients", patientService.tous());
+            mav.addAttribute("medicaments", medicamentService.tous());
         } catch (RuntimeException e) {
             mav.addAttribute("erreur", "Impossible de lire les lignes d'ordonnance : " + e.getMessage());
         }
@@ -91,6 +101,8 @@ public class OrdonnanceFilleController {
         mav.addAttribute("ligne", ligne == null ? new OrdonnanceFille() : ligne);
         mav.addAttribute("ordonnances", ordonnanceService.tous());
         mav.addAttribute("medicaments", medicamentService.tous());
+        mav.addAttribute("consultations", consultationService.tous());
+        mav.addAttribute("patients", patientService.tous());
         if (erreur != null) {
             mav.addAttribute("erreur", erreur);
         }

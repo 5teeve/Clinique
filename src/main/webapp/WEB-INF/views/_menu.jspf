@@ -145,25 +145,25 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span class="sidebar-label">Accueil</span>
         </a>
         <details class="sidebar-groupe" <%= request.getRequestURI().matches(".*/app/(patients|docteurs|consultations).*" ) ? "open" : "" %>>
-            <summary title="Activité médicale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4l2-7 4 14 2-7h4"/></svg><span class="sidebar-label">Activité médicale</span><svg class="sidebar-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary>
+            <summary title="Activité médicale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4l2-7 4 14 2-7h4"/></svg><span class="sidebar-label">Personnelle</span><svg class="sidebar-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary>
             <div class="sidebar-sousmenu">
                 <a class="<%= request.getRequestURI().contains("/patients") ? "actif" : "" %>" href="<%= ctx %>/app/patients">Patients</a>
                 <a class="<%= request.getRequestURI().contains("/docteurs") ? "actif" : "" %>" href="<%= ctx %>/app/docteurs">Docteurs</a>
-                <a class="<%= request.getRequestURI().contains("/consultations") ? "actif" : "" %>" href="<%= ctx %>/app/consultations">Consultations</a>
             </div>
         </details>
         <details class="sidebar-groupe" <%= request.getRequestURI().matches(".*/app/ordonnance.*") ? "open" : "" %>>
-            <summary title="Prescriptions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7zM15 3v5h5M10 13h6M10 17h6"/></svg><span class="sidebar-label">Prescriptions</span><svg class="sidebar-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary>
+            <summary title="Prescriptions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7zM15 3v5h5M10 13h6M10 17h6"/></svg><span class="sidebar-label">Consultations</span><svg class="sidebar-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary>
             <div class="sidebar-sousmenu">
+                <a class="<%= request.getRequestURI().contains("/consultations") ? "actif" : "" %>" href="<%= ctx %>/app/consultations">Consultations</a>
                 <a class="<%= request.getRequestURI().endsWith("/ordonnances") || request.getRequestURI().endsWith("/ordonnance-form") ? "actif" : "" %>" href="<%= ctx %>/app/ordonnances">Ordonnances</a>
-                <a class="<%= request.getRequestURI().contains("/ordonnance-lignes") ? "actif" : "" %>" href="<%= ctx %>/app/ordonnance-lignes">Lignes d’ordonnance</a>
+                <a class="<%= request.getRequestURI().contains("/ordonnance-lignes") ? "actif" : "" %>" href="<%= ctx %>/app/ordonnance-lignes">Lignes d' ordonnance</a>
             </div>
         </details>
         <details class="sidebar-groupe" <%= request.getRequestURI().matches(".*/app/(etablissements|medicaments).*" ) ? "open" : "" %>>
-            <summary title="Référentiels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5l8-3v19M12 8h8v13M8 7v1m0 4v1m0 4v1m8-4v1m0 4v1M2 21h20"/></svg><span class="sidebar-label">Référentiels</span><svg class="sidebar-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary>
+            <summary title="Référentiels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5l8-3v19M12 8h8v13M8 7v1m0 4v1m0 4v1m8-4v1m0 4v1M2 21h20"/></svg><span class="sidebar-label">Materiels</span><svg class="sidebar-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary>
             <div class="sidebar-sousmenu">
-                <a class="<%= request.getRequestURI().contains("/etablissements") ? "actif" : "" %>" href="<%= ctx %>/app/etablissements">Établissements</a>
-                <a class="<%= request.getRequestURI().contains("/medicaments") ? "actif" : "" %>" href="<%= ctx %>/app/medicaments">Médicaments</a>
+                <a class="<%= request.getRequestURI().contains("/etablissements") ? "actif" : "" %>" href="<%= ctx %>/app/etablissements">Etablissements</a>
+                <a class="<%= request.getRequestURI().contains("/medicaments") ? "actif" : "" %>" href="<%= ctx %>/app/medicaments">Medicaments</a>
             </div>
         </details>
         <a class="sidebar-lien <%= request.getRequestURI().contains("/api/patients") ? "actif" : "" %>" href="<%= ctx %>/app/api/patients" title="API JSON">

@@ -1,6 +1,10 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ page import="java.util.List" %>
+<%@ page import="java.util.Map" %>
+<%@ page import="java.util.HashMap" %>
 <%@ page import="com.projet.model.Ordonnance" %>
+<%@ page import="com.projet.model.Consultation" %>
+<%@ page import="com.projet.model.Patient" %>
 <%@ page import="com.projet.util.Html" %>
 <!DOCTYPE html>
 <html lang="fr">
@@ -15,6 +19,12 @@
     <%
         @SuppressWarnings("unchecked")
         List<Ordonnance> ordonnances = (List<Ordonnance>) request.getAttribute("ordonnances");
+        @SuppressWarnings("unchecked") List<Consultation> consultations = (List<Consultation>) request.getAttribute("consultations");
+        @SuppressWarnings("unchecked") List<Patient> patients = (List<Patient>) request.getAttribute("patients");
+        Map<Integer, Consultation> consultationsParId = new HashMap<>();
+        Map<Integer, String> patientsParId = new HashMap<>();
+        if (consultations != null) for (Consultation consultation : consultations) consultationsParId.put(consultation.getId(), consultation);
+        if (patients != null) for (Patient patient : patients) patientsParId.put(patient.getId(), patient.getNom());
         String message = (String) request.getAttribute("message");
         String erreur = (String) request.getAttribute("erreur");
     %>
@@ -34,7 +44,8 @@
                 <% for (Ordonnance ordonnance : ordonnances) { %>
                     <tr>
                         <td><%= ordonnance.getId() %></td>
-                        <td><%= ordonnance.getIdConsultation() %></td>
+                        <% Consultation consultation = consultationsParId.get(ordonnance.getIdConsultation()); %>
+                        <td><%= consultation == null ? "Consultation #" + ordonnance.getIdConsultation() : "Consultation du " + Html.escape(consultation.getDate() == null ? "" : consultation.getDate().toString()) + " — " + Html.escape(patientsParId.getOrDefault(consultation.getIdPatient(), "Patient #" + consultation.getIdPatient())) %></td>
                         <td><div class="actions">
                             <a class="btn btn-secondaire" href="<%= request.getContextPath() %>/app/ordonnances/edit?id=<%= ordonnance.getId() %>">Modifier</a>
                             <form method="post" action="<%= request.getContextPath() %>/app/ordonnances/delete" onsubmit="return confirm('Supprimer cette ordonnance ?');">

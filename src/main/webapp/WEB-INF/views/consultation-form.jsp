@@ -4,6 +4,7 @@
 <%@ page import="com.projet.model.Patient" %>
 <%@ page import="com.projet.model.Docteur" %>
 <%@ page import="com.projet.model.Etablissement" %>
+<%@ page import="com.projet.model.Medicament" %>
 <%@ page import="com.projet.util.Html" %>
 <!DOCTYPE html>
 <html lang="fr">
@@ -26,6 +27,13 @@
         List<Docteur> docteurs = (List<Docteur>) request.getAttribute("docteurs");
         @SuppressWarnings("unchecked")
         List<Etablissement> etablissements = (List<Etablissement>) request.getAttribute("etablissements");
+        @SuppressWarnings("unchecked")
+        List<Medicament> medicaments = (List<Medicament>) request.getAttribute("medicaments");
+        @SuppressWarnings("unchecked")
+        List<Integer> idMedicaments = (List<Integer>) request.getAttribute("idMedicaments");
+        @SuppressWarnings("unchecked")
+        List<Integer> quantites = (List<Integer>) request.getAttribute("quantites");
+        int nombreLignes = Math.max(1, Math.max(idMedicaments == null ? 0 : idMedicaments.size(), quantites == null ? 0 : quantites.size()));
     %>
     <h1><%= edition ? "Modifier la consultation #" + consultation.getId() : "Nouvelle consultation" %></h1>
     <% if (erreur != null) { %><div class="alerte alerte-erreur"><%= Html.escape(erreur) %></div><% } %>
@@ -69,6 +77,36 @@
                 <label for="date">Date</label>
                 <input type="datetime-local" id="date" name="date" required value="<%= Html.escape(dateValue) %>">
             </div>
+            <section class="ligne" aria-labelledby="titre-medicaments">
+                <h2 id="titre-medicaments">Ordonnance</h2>
+                <p class="meta">Ajoutez un ou plusieurs médicaments. L’ordonnance sera créée avec la consultation.</p>
+                <div id="lignes-medicaments">
+                    <% for (int i = 0; i < nombreLignes; i++) {
+                        Integer selectedId = idMedicaments != null && i < idMedicaments.size() ? idMedicaments.get(i) : null;
+                        Integer quantite = quantites != null && i < quantites.size() ? quantites.get(i) : 1;
+                    %>
+                    <div class="medicament-row actions" style="margin: 0 0 .75rem; align-items: end;">
+                        <div style="flex: 1 1 300px;">
+                            <label for="idMedicament-<%= i %>">Médicament</label>
+                            <select id="idMedicament-<%= i %>" name="idMedicaments" required>
+                                <option value="">Choisir un médicament</option>
+                                <% if (medicaments != null) { for (Medicament medicament : medicaments) { %>
+                                    <option value="<%= medicament.getId() %>" <%= selectedId != null && selectedId == medicament.getId() ? "selected" : "" %>>
+                                        <%= Html.escape(medicament.getNom()) %> — <%= Html.escape(medicament.getPosologie()) %>
+                                    </option>
+                                <% } } %>
+                            </select>
+                        </div>
+                        <div style="width: 150px;">
+                            <label for="quantite-<%= i %>">Quantité</label>
+                            <input id="quantite-<%= i %>" name="quantites" type="number" min="1" required value="<%= quantite == null || quantite <= 0 ? 1 : quantite %>">
+                        </div>
+                        <button type="button" class="btn-secondaire supprimer-medicament" aria-label="Retirer cette ligne">Retirer</button>
+                    </div>
+                    <% } %>
+                </div>
+                <button type="button" class="btn-secondaire" id="ajouter-medicament">+ Ajouter un médicament</button>
+            </section>
             <div class="actions">
                 <button type="submit">Enregistrer</button>
                 <a class="btn btn-secondaire" href="<%= request.getContextPath() %>/app/consultations">Annuler</a>
@@ -76,5 +114,20 @@
         </form>
     </div>
 </main>
+<script>
+(() => {
+    const conteneur = document.getElementById('lignes-medicaments');
+    document.getElementById('ajouter-medicament').addEventListener('click', () => {
+        const ligne = conteneur.querySelector('.medicament-row').cloneNode(true);
+        ligne.querySelector('select').selectedIndex = 0;
+        ligne.querySelector('input').value = '1';
+        conteneur.appendChild(ligne);
+    });
+    conteneur.addEventListener('click', (event) => {
+        const bouton = event.target.closest('.supprimer-medicament');
+        if (bouton && conteneur.querySelectorAll('.medicament-row').length > 1) bouton.closest('.medicament-row').remove();
+    });
+})();
+</script>
 </body>
 </html>
