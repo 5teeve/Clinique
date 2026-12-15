@@ -47,3 +47,11 @@ INSERT IGNORE INTO ordonnanceFille (id, idOrdonnance, idMedicament, quantite) VA
     (7, 4, 1, 8),
     (8, 5, 5, 10),
     (9, 6, 2, 21);
+
+
+UPDATE consultation SET temperature = 37.2, poids = 68.0, age = 34, bpm = 72, tensionHaute = 120, tensionBasse = 80 WHERE id = 1 AND temperature IS NULL;
+UPDATE consultation SET temperature = 38.5, poids = 55.5, age = 28, bpm = 88, tensionHaute = 110, tensionBasse = 70 WHERE id = 2 AND temperature IS NULL;
+UPDATE consultation SET temperature = 36.8, poids = 82.0, age = 51, bpm = 76, tensionHaute = 135, tensionBasse = 85 WHERE id = 3 AND temperature IS NULL;
+UPDATE consultation SET temperature = 37.0, poids = 74.3, age = 42, bpm = 70, tensionHaute = 125, tensionBasse = 82 WHERE id = 4 AND temperature IS NULL;
+UPDATE consultation SET temperature = 39.1, poids = 68.0, age = 34, bpm = 96, tensionHaute = 118, tensionBasse = 76 WHERE id = 5 AND temperature IS NULL;
+UPDATE consultation SET temperature = 36.9, poids = 82.0, age = 51, bpm = 74, tensionHaute = 130, tensionBasse = 84 WHERE id = 6 AND temperature IS NULL;

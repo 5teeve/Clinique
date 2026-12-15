@@ -32,6 +32,7 @@ public class ConsultationService extends CrudService<Consultation> {
 
     @Transactional
     public Consultation enregistrerAvecOrdonnance(Consultation consultation, List<Integer> idMedicaments, List<Integer> quantites) {
+        validerParametres(consultation);
         if (idMedicaments == null || idMedicaments.isEmpty()) {
             throw new IllegalArgumentException("Ajoutez au moins un medicament a l'ordonnance.");
         }
@@ -59,6 +60,25 @@ public class ConsultationService extends CrudService<Consultation> {
             ordonnanceFilleRepository.save(new OrdonnanceFille(0, ordonnance.getId(), medicaments.get(i).getId(), quantites.get(i)));
         }
         return consultationEnregistree;
+    }
+
+    private void validerParametres(Consultation c) {
+        if (c.getTemperature() == null || c.getTemperature() < 30 || c.getTemperature() > 45) {
+            throw new IllegalArgumentException("La temperature doit etre comprise entre 30 et 45 °C.");
+        }
+        if (c.getPoids() == null || c.getPoids() <= 0 || c.getPoids() > 500) {
+            throw new IllegalArgumentException("Le poids doit etre compris entre 0 et 500 kg.");
+        }
+        if (c.getAge() == null || c.getAge() < 0 || c.getAge() > 150) {
+            throw new IllegalArgumentException("L'age doit etre compris entre 0 et 150 ans.");
+        }
+        if (c.getBpm() == null || c.getBpm() < 20 || c.getBpm() > 300) {
+            throw new IllegalArgumentException("Le rythme cardiaque doit etre compris entre 20 et 300 bpm.");
+        }
+        if (c.getTensionHaute() == null || c.getTensionBasse() == null
+                || c.getTensionBasse() <= 0 || c.getTensionHaute() <= c.getTensionBasse()) {
+            throw new IllegalArgumentException("La tension est invalide : la haute doit etre superieure a la basse.");
+        }
     }
 
     public List<OrdonnanceFille> lignesOrdonnance(int idConsultation) {

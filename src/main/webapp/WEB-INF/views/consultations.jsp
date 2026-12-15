@@ -43,7 +43,7 @@
     <% } else { %>
         <div class="carte" style="padding: 0; overflow-x: auto;">
             <table>
-                <thead><tr><th>#</th><th>Patient</th><th>Docteur</th><th>Etablissement</th><th>Date</th><th>Actions</th></tr></thead>
+                <thead><tr><th>#</th><th>Patient</th><th>Docteur</th><th>Etablissement</th><th>Date</th><th>Paramètres</th><th>Actions</th></tr></thead>
                 <tbody>
                 <% for (Consultation consultation : consultations) { %>
                     <tr>
@@ -52,6 +52,7 @@
                         <td><%= Html.escape(nomsDocteurs.getOrDefault(consultation.getIdDocteur(), "Docteur #" + consultation.getIdDocteur())) %></td>
                         <td><%= Html.escape(nomsEtablissements.getOrDefault(consultation.getIdEtablissement(), "Établissement #" + consultation.getIdEtablissement())) %></td>
                         <td><%= Html.escape(consultation.getDate() == null ? "" : consultation.getDate().toString()) %></td>
+                        <td><%= consultation.getTemperature() == null ? "-" : consultation.getTemperature() + " °C · " + consultation.getPoids() + " kg · " + consultation.getAge() + " ans · " + consultation.getBpm() + " bpm · " + consultation.getTensionHaute() + "/" + consultation.getTensionBasse() %></td>
                         <td><div class="actions">
                             <a class="btn btn-secondaire" href="<%= request.getContextPath() %>/app/consultations/edit?id=<%= consultation.getId() %>">Modifier</a>
                             <form method="post" action="<%= request.getContextPath() %>/app/consultations/delete" onsubmit="return confirm('Supprimer cette consultation ?');">

@@ -27,6 +27,24 @@ public class Consultation {
     @Column(name = "date")
     private LocalDateTime date;
 
+    @Column(name = "temperature")
+    private Double temperature;
+
+    @Column(name = "poids")
+    private Double poids;
+
+    @Column(name = "age")
+    private Integer age;
+
+    @Column(name = "bpm")
+    private Integer bpm;
+
+    @Column(name = "tensionHaute")
+    private Integer tensionHaute;
+
+    @Column(name = "tensionBasse")
+    private Integer tensionBasse;
+
     public Consultation() {
     }
 
@@ -76,5 +94,53 @@ public class Consultation {
 
     public void setDate(LocalDateTime date) {
         this.date = date;
+    }
+
+    public Double getTemperature() {
+        return temperature;
+    }
+
+    public void setTemperature(Double temperature) {
+        this.temperature = temperature;
+    }
+
+    public Double getPoids() {
+        return poids;
+    }
+
+    public void setPoids(Double poids) {
+        this.poids = poids;
+    }
+
+    public Integer getAge() {
+        return age;
+    }
+
+    public void setAge(Integer age) {
+        this.age = age;
+    }
+
+    public Integer getBpm() {
+        return bpm;
+    }
+
+    public void setBpm(Integer bpm) {
+        this.bpm = bpm;
+    }
+
+    public Integer getTensionHaute() {
+        return tensionHaute;
+    }
+
+    public void setTensionHaute(Integer tensionHaute) {
+        this.tensionHaute = tensionHaute;
+    }
+
+    public Integer getTensionBasse() {
+        return tensionBasse;
+    }
+
+    public void setTensionBasse(Integer tensionBasse) {
+        this.tensionBasse = tensionBasse;
     }
 }

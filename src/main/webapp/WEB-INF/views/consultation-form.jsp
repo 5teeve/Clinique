@@ -33,6 +33,9 @@
         List<Integer> idMedicaments = (List<Integer>) request.getAttribute("idMedicaments");
         @SuppressWarnings("unchecked")
         List<Integer> quantites = (List<Integer>) request.getAttribute("quantites");
+        @SuppressWarnings("unchecked")
+        java.util.Map<String, String> parametres = (java.util.Map<String, String>) request.getAttribute("parametres");
+        if (parametres == null) parametres = new java.util.HashMap<>();
         int nombreLignes = Math.max(1, Math.max(idMedicaments == null ? 0 : idMedicaments.size(), quantites == null ? 0 : quantites.size()));
     %>
     <h1><%= edition ? "Modifier la consultation #" + consultation.getId() : "Nouvelle consultation" %></h1>
@@ -77,6 +80,35 @@
                 <label for="date">Date</label>
                 <input type="datetime-local" id="date" name="date" required value="<%= Html.escape(dateValue) %>">
             </div>
+            <section class="ligne" aria-labelledby="titre-parametres">
+                <h2 id="titre-parametres">Paramètres</h2>
+                <div class="actions" style="align-items: end;">
+                    <div style="width: 150px;">
+                        <label for="paramTemperature">Température (°C)</label>
+                        <input id="paramTemperature" name="paramTemperature" type="number" step="0.1" min="30" max="45" required value="<%= Html.escape(parametres.getOrDefault("temperature", "")) %>">
+                    </div>
+                    <div style="width: 150px;">
+                        <label for="paramPoids">Poids (kg)</label>
+                        <input id="paramPoids" name="paramPoids" type="number" step="0.1" min="0.1" max="500" required value="<%= Html.escape(parametres.getOrDefault("poids", "")) %>">
+                    </div>
+                    <div style="width: 120px;">
+                        <label for="paramAge">Âge (ans)</label>
+                        <input id="paramAge" name="paramAge" type="number" min="0" max="150" required value="<%= Html.escape(parametres.getOrDefault("age", "")) %>">
+                    </div>
+                    <div style="width: 120px;">
+                        <label for="paramBpm">Rythme (bpm)</label>
+                        <input id="paramBpm" name="paramBpm" type="number" min="20" max="300" required value="<%= Html.escape(parametres.getOrDefault("bpm", "")) %>">
+                    </div>
+                    <div style="width: 120px;">
+                        <label for="paramTensionHaute">Tension haute</label>
+                        <input id="paramTensionHaute" name="paramTensionHaute" type="number" min="1" required value="<%= Html.escape(parametres.getOrDefault("tensionHaute", "")) %>">
+                    </div>
+                    <div style="width: 120px;">
+                        <label for="paramTensionBasse">Tension basse</label>
+                        <input id="paramTensionBasse" name="paramTensionBasse" type="number" min="1" required value="<%= Html.escape(parametres.getOrDefault("tensionBasse", "")) %>">
+                    </div>
+                </div>
+            </section>
             <section class="ligne" aria-labelledby="titre-medicaments">
                 <h2 id="titre-medicaments">Ordonnance</h2>
                 <p class="meta">Ajoutez un ou plusieurs médicaments. L’ordonnance sera créée avec la consultation.</p>

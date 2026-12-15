@@ -49,3 +49,11 @@ CREATE TABLE ordonnanceFille (
     FOREIGN KEY (idOrdonnance) REFERENCES ordonnance(id),
     FOREIGN KEY (idMedicament) REFERENCES medicament(id)
 );
+
+ALTER TABLE consultation
+    ADD COLUMN temperature DECIMAL(4,1) NULL,
+    ADD COLUMN poids DECIMAL(5,1) NULL,
+    ADD COLUMN age INT NULL,
+    ADD COLUMN bpm INT NULL,
+    ADD COLUMN tensionHaute INT NULL,
+    ADD COLUMN tensionBasse INT NULL;
