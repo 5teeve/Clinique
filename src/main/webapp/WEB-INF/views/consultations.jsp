@@ -32,8 +32,8 @@
         String message = (String) request.getAttribute("message");
         String erreur = (String) request.getAttribute("erreur");
     %>
-    <div class="actions" style="justify-content: space-between; margin-bottom: 1rem;">
-        <h1 style="margin: 0;">Consultations</h1>
+    <div class="entete-liste">
+        <h1>Consultations</h1>
         <a class="btn" href="<%= request.getContextPath() %>/app/consultations/new">+ Nouvelle consultation</a>
     </div>
     <% if (message != null) { %><div class="alerte alerte-succes"><%= Html.escape(message) %></div><% } %>
@@ -41,8 +41,8 @@
     <% if (consultations == null || consultations.isEmpty()) { %>
         <div class="carte"><p class="vide">Aucune consultation enregistree.</p></div>
     <% } else { %>
-        <div class="carte" style="padding: 0; overflow-x: auto;">
-            <table>
+        <div class="carte table-responsive" role="region" aria-label="Liste des consultations" tabindex="0">
+            <table class="table-liste table-consultations">
                 <thead><tr><th>#</th><th>Patient</th><th>Docteur</th><th>Etablissement</th><th>Date</th><th>Paramètres</th><th>Actions</th></tr></thead>
                 <tbody>
                 <% for (Consultation consultation : consultations) { %>
@@ -54,6 +54,7 @@
                         <td><%= Html.escape(consultation.getDate() == null ? "" : consultation.getDate().toString()) %></td>
                         <td><%= consultation.getTemperature() == null ? "-" : consultation.getTemperature() + " °C · " + consultation.getPoids() + " kg · " + consultation.getAge() + " ans · " + consultation.getBpm() + " bpm · " + consultation.getTensionHaute() + "/" + consultation.getTensionBasse() %></td>
                         <td><div class="actions">
+                            <a class="btn" href="<%= request.getContextPath() %>/app/consultations/show?id=<%= consultation.getId() %>">Detail</a>
                             <a class="btn btn-secondaire" href="<%= request.getContextPath() %>/app/consultations/edit?id=<%= consultation.getId() %>">Modifier</a>
                             <form method="post" action="<%= request.getContextPath() %>/app/consultations/delete" onsubmit="return confirm('Supprimer cette consultation ?');">
                                 <input type="hidden" name="id" value="<%= consultation.getId() %>">

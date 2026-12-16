@@ -52,10 +52,13 @@ public class ConsultationService extends CrudService<Consultation> {
         }
 
         Consultation consultationEnregistree = consultationRepository.save(consultation);
-        Ordonnance ordonnance = ordonnanceRepository.findByIdConsultation(consultationEnregistree.getId())
-                .orElseGet(() -> ordonnanceRepository.save(new Ordonnance(0, consultationEnregistree.getId())));
-        List<OrdonnanceFille> anciennesLignes = ordonnanceFilleRepository.findByIdOrdonnance(ordonnance.getId());
-        ordonnanceFilleRepository.deleteAll(anciennesLignes);
+        List<Ordonnance> ordonnances = ordonnanceRepository.findAllByIdConsultation(consultationEnregistree.getId());
+        Ordonnance ordonnance = ordonnances.isEmpty()
+                ? ordonnanceRepository.save(new Ordonnance(0, consultationEnregistree.getId()))
+                : ordonnances.get(0);
+        for (Ordonnance existante : ordonnances) {
+            ordonnanceFilleRepository.deleteAll(ordonnanceFilleRepository.findByIdOrdonnance(existante.getId()));
+        }
         for (int i = 0; i < medicaments.size(); i++) {
             ordonnanceFilleRepository.save(new OrdonnanceFille(0, ordonnance.getId(), medicaments.get(i).getId(), quantites.get(i)));
         }
@@ -82,8 +85,10 @@ public class ConsultationService extends CrudService<Consultation> {
     }
 
     public List<OrdonnanceFille> lignesOrdonnance(int idConsultation) {
-        return ordonnanceRepository.findByIdConsultation(idConsultation)
-                .map(ordonnance -> ordonnanceFilleRepository.findByIdOrdonnance(ordonnance.getId()))
-                .orElseGet(List::of);
+        List<OrdonnanceFille> lignes = new ArrayList<>();
+        for (Ordonnance ordonnance : ordonnanceRepository.findAllByIdConsultation(idConsultation)) {
+            lignes.addAll(ordonnanceFilleRepository.findByIdOrdonnance(ordonnance.getId()));
+        }
+        return lignes;
     }
 }

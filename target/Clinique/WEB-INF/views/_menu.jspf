@@ -94,6 +94,48 @@
     .actions { display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; }
     .actions form { margin: 0; }
 
+    .entete-liste {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-bottom: 1rem;
+    }
+
+    .entete-liste h1 { margin: 0; }
+
+    .table-responsive {
+        max-width: 100%;
+        padding: 0;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-color: #94a3b8 #f1f5f9;
+    }
+
+    .table-responsive:focus-visible { outline: 2px solid var(--vert); outline-offset: 3px; }
+
+    .table-liste { min-width: 700px; }
+    .table-liste th, .table-liste td { padding: .95rem .85rem; vertical-align: middle; }
+    .table-liste th { white-space: nowrap; }
+    .table-liste tbody tr:nth-child(even) td { background: #f8fafc; }
+    .table-liste tbody tr:hover td { background: #f0fdfa; }
+    .table-liste td:last-child { min-width: 190px; }
+    .table-liste .actions { flex-wrap: nowrap; gap: .45rem; }
+    .table-liste .actions .btn, .table-liste .actions button {
+        padding: .45rem .65rem;
+        font-size: .82rem;
+        white-space: nowrap;
+    }
+
+    .table-consultations { min-width: 1120px; }
+    .table-consultations th:not(:nth-child(6)), .table-consultations td:not(:nth-child(6)) { white-space: nowrap; }
+    .table-consultations th:nth-child(6), .table-consultations td:nth-child(6) {
+        min-width: 250px;
+        max-width: 320px;
+        white-space: normal;
+    }
+
     .btn, button {
         display: inline-block;
         border: 0;

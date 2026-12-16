@@ -18,8 +18,8 @@
         String message = (String) request.getAttribute("message");
         String erreur = (String) request.getAttribute("erreur");
     %>
-    <div class="actions" style="justify-content: space-between; margin-bottom: 1rem;">
-        <h1 style="margin: 0;">Docteurs</h1>
+    <div class="entete-liste">
+        <h1>Docteurs</h1>
         <a class="btn" href="<%= request.getContextPath() %>/app/docteurs/new">+ Nouveau docteur</a>
     </div>
     <% if (message != null) { %><div class="alerte alerte-succes"><%= Html.escape(message) %></div><% } %>
@@ -27,8 +27,8 @@
     <% if (docteurs == null || docteurs.isEmpty()) { %>
         <div class="carte"><p class="vide">Aucun docteur enregistre.</p></div>
     <% } else { %>
-        <div class="carte" style="padding: 0; overflow-x: auto;">
-            <table>
+        <div class="carte table-responsive" role="region" aria-label="Liste des docteurs" tabindex="0">
+            <table class="table-liste">
                 <thead><tr><th>#</th><th>Nom</th><th>Actions</th></tr></thead>
                 <tbody>
                 <% for (Docteur docteur : docteurs) { %>

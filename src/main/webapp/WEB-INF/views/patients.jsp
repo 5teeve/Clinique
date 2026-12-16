@@ -19,9 +19,9 @@
         String erreur = (String) request.getAttribute("erreur");
     %>
 
-    <div class="actions" style="justify-content: space-between; margin-bottom: 1rem;">
+    <div class="entete-liste">
         <div>
-            <h1 style="margin: 0;">Patients</h1>
+            <h1>Patients</h1>
             <% if (patients != null) { %>
                 <p class="meta" style="margin: .25rem 0 0;"><%= patients.size() %> patient(s)</p>
             <% } %>
@@ -41,8 +41,8 @@
             <p class="vide">Aucun patient enregistre pour le moment.</p>
         </div>
     <% } else { %>
-        <div class="carte" style="padding: 0; overflow-x: auto;">
-            <table>
+        <div class="carte table-responsive" role="region" aria-label="Liste des patients" tabindex="0">
+            <table class="table-liste">
                 <thead>
                 <tr>
                     <th>#</th>

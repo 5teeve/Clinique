@@ -7,6 +7,8 @@ import com.projet.service.ConsultationService;
 import com.projet.service.DocteurService;
 import com.projet.service.EtablissementService;
 import com.projet.service.MedicamentService;
+import com.projet.service.OrdonnanceFilleService;
+import com.projet.service.OrdonnanceService;
 import com.projet.service.PatientService;
 import mg.itu.framework.annotation.Controller;
 import mg.itu.framework.annotation.UrlMapping;
@@ -19,6 +21,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 @Controller
 public class ConsultationController {
@@ -30,6 +33,8 @@ public class ConsultationController {
     private final DocteurService docteurService;
     private final EtablissementService etablissementService;
     private final MedicamentService medicamentService;
+    private final OrdonnanceService ordonnanceService;
+    private final OrdonnanceFilleService ordonnanceFilleService;
 
     public ConsultationController() {
         this.consultationService = SpringContext.getBean(ConsultationService.class);
@@ -37,6 +42,8 @@ public class ConsultationController {
         this.docteurService = SpringContext.getBean(DocteurService.class);
         this.etablissementService = SpringContext.getBean(EtablissementService.class);
         this.medicamentService = SpringContext.getBean(MedicamentService.class);
+        this.ordonnanceService = SpringContext.getBean(OrdonnanceService.class);
+        this.ordonnanceFilleService = SpringContext.getBean(OrdonnanceFilleService.class);
     }
 
     @UrlMapping(url = "/consultations")
@@ -47,6 +54,29 @@ public class ConsultationController {
     @UrlMapping(url = "/consultations/new")
     public ModelAndView nouveau() {
         return vueFormulaire(new Consultation(), null, "", List.of(), List.of(), new LinkedHashMap<>());
+    }
+
+    @UrlMapping(url = "/consultations/show")
+    public ModelAndView detail(String id) {
+        try {
+            Optional<Consultation> consultation = consultationService.parId(identifiant(id));
+            if (consultation.isEmpty()) {
+                return vueListe("Consultation introuvable", false);
+            }
+            Consultation consultationTrouvee = consultation.get();
+            ModelAndView mav = new ModelAndView("consultation-detail");
+            mav.addAttribute("consultation", consultationTrouvee);
+            mav.addAttribute("patient", patientService.parId(consultationTrouvee.getIdPatient()).orElse(null));
+            mav.addAttribute("docteur", docteurService.parId(consultationTrouvee.getIdDocteur()).orElse(null));
+            mav.addAttribute("etablissement", etablissementService.parId(consultationTrouvee.getIdEtablissement()).orElse(null));
+            mav.addAttribute("lignesOrdonnance", consultationService.lignesOrdonnance(consultationTrouvee.getId()));
+            mav.addAttribute("medicaments", medicamentService.tous());
+            return mav;
+        } catch (IllegalArgumentException e) {
+            return vueListe(e.getMessage(), true);
+        } catch (RuntimeException e) {
+            return vueListe("Erreur lors de la lecture : " + e.getMessage(), true);
+        }
     }
 
     @UrlMapping(url = "/consultations/edit")
@@ -68,9 +98,10 @@ public class ConsultationController {
     }
 
     @UrlMapping(url = "/consultations/save", method = "POST")
-    public ModelAndView enregistrer(Consultation consultation, String date, List<Integer> idMedicaments, List<Integer> quantites,
-                                    String paramTemperature, String paramPoids, String paramAge, String paramBpm,
-                                    String paramTensionHaute, String paramTensionBasse) {
+    public ModelAndView enregistrer(Consultation consultation, String date, List<Integer> idMedicaments,
+            List<Integer> quantites,
+            String paramTemperature, String paramPoids, String paramAge, String paramBpm,
+            String paramTensionHaute, String paramTensionBasse) {
         Map<String, String> parametres = new LinkedHashMap<>();
         parametres.put("temperature", paramTemperature);
         parametres.put("poids", paramPoids);
@@ -94,7 +125,8 @@ public class ConsultationController {
         } catch (IllegalArgumentException e) {
             return vueFormulaire(consultation, e.getMessage(), date, idMedicaments, quantites, parametres);
         } catch (RuntimeException e) {
-            return vueFormulaire(consultation, "Erreur lors de l'enregistrement : " + e.getMessage(), date, idMedicaments, quantites, parametres);
+            return vueFormulaire(consultation, "Erreur lors de l'enregistrement : " + e.getMessage(), date,
+                    idMedicaments, quantites, parametres);
         }
     }
 
@@ -127,7 +159,7 @@ public class ConsultationController {
     }
 
     private ModelAndView vueFormulaire(Consultation consultation, String erreur, String date,
-                                       List<Integer> idMedicaments, List<Integer> quantites, Map<String, String> parametres) {
+            List<Integer> idMedicaments, List<Integer> quantites, Map<String, String> parametres) {
         ModelAndView mav = new ModelAndView("consultation-form");
         mav.addAttribute("consultation", consultation == null ? new Consultation() : consultation);
         mav.addAttribute("patients", patientService.tous());
@@ -185,6 +217,21 @@ public class ConsultationController {
             return Integer.valueOf(valeur.trim());
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(libelle + " est invalide.", e);
+        }
+    }
+
+    private int identifiant(String valeur) {
+        if (valeur == null || valeur.isBlank()) {
+            throw new IllegalArgumentException("Identifiant de la consultation manquant.");
+        }
+        try {
+            int id = Integer.parseInt(valeur.trim());
+            if (id <= 0) {
+                throw new IllegalArgumentException("Identifiant de la consultation invalide.");
+            }
+            return id;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("Identifiant de la consultation invalide : " + valeur);
         }
     }
 }

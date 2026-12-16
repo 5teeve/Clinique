@@ -28,8 +28,8 @@
         String message = (String) request.getAttribute("message");
         String erreur = (String) request.getAttribute("erreur");
     %>
-    <div class="actions" style="justify-content: space-between; margin-bottom: 1rem;">
-        <h1 style="margin: 0;">Ordonnances</h1>
+    <div class="entete-liste">
+        <h1>Ordonnances</h1>
         <a class="btn" href="<%= request.getContextPath() %>/app/ordonnances/new">+ Nouvelle ordonnance</a>
     </div>
     <% if (message != null) { %><div class="alerte alerte-succes"><%= Html.escape(message) %></div><% } %>
@@ -37,8 +37,8 @@
     <% if (ordonnances == null || ordonnances.isEmpty()) { %>
         <div class="carte"><p class="vide">Aucune ordonnance enregistree.</p></div>
     <% } else { %>
-        <div class="carte" style="padding: 0; overflow-x: auto;">
-            <table>
+        <div class="carte table-responsive" role="region" aria-label="Liste des ordonnances" tabindex="0">
+            <table class="table-liste">
                 <thead><tr><th>#</th><th>Consultation</th><th>Actions</th></tr></thead>
                 <tbody>
                 <% for (Ordonnance ordonnance : ordonnances) { %>
